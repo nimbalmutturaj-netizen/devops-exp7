@@ -1,0 +1,24 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo 'Building the Java project'
+
+                bat 'javac Main.java'
+            }
+        }
+
+        stage('Execute Java') {
+            steps {
+                echo 'Executing Java program'
+
+                bat 'java Main'
+            }
+        }
+
+    }
+}
