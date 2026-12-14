@@ -14,13 +14,15 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building the Java project'
-                bat 'javac Main.java'
+
+                bat 'javac --release 8 Main.java'
             }
         }
 
         stage('Execute Java') {
             steps {
                 echo 'Executing Java program'
+
                 bat 'java Main'
             }
         }
