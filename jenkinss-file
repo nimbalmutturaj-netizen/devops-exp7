@@ -4,10 +4,16 @@ pipeline {
 
     stages {
 
+        stage('Check Java Version') {
+            steps {
+                bat 'javac -version'
+                bat 'java -version'
+            }
+        }
+
         stage('Build') {
             steps {
                 echo 'Building the Java project'
-
                 bat 'javac Main.java'
             }
         }
@@ -15,7 +21,6 @@ pipeline {
         stage('Execute Java') {
             steps {
                 echo 'Executing Java program'
-
                 bat 'java Main'
             }
         }
